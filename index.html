@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131919"><title>Weasel Studio — Every body has a history.</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="scene" aria-label="An interactive colony of long-tailed weasels. Select a weasel on the stage, or use the biography button."></canvas>
+<header><a class="brand" href="./">W<span>↗</span></a><div>WEASEL STUDIO<br><small>A colony of transformations.</small></div><button id="panelToggle" aria-expanded="false" aria-controls="tools">Open tools ↗</button></header>
+<section class="headline"><p>THE LIVING MATRIX / FIELD NOTES</p><h1>Small bodies.<br>Long <em>stories.</em></h1><p class="intro">Squash a body. Keep its history.<br>Every weasel has a matrix. Every scar stays.</p></section>
+<div id="status" role="status">Baking the colony’s first movements…</div>
+<div class="stageLabel"><span class="dot"></span> LIVE COLONY <b id="population">—</b><small>Drag to orbit. Scroll to move closer. Click a body to read its life.</small></div>
+<aside id="tools" hidden aria-label="Colony tools">
+<div class="panelHead"><h2>Field tools</h2><button id="closeTools" aria-label="Close tools">×</button></div>
+<label>Colony size <output id="countLabel"></output><input id="count" type="range" min="100" max="20000" step="100"></label>
+<p>Changing the population starts a new colony.</p>
+<div class="toolGrid" id="modes">
+<button data-mode="select" class="active">↖ Read a life</button><button data-mode="move">↔ Move a body</button>
+<button data-mode="ball">● Rolling ball</button><button data-mode="mower">▰ Mower</button>
+<button data-mode="meteor">↘ Meteor</button><button data-mode="tornado">◎ Tornado</button>
+<button data-mode="paint">✳ Tinker brush</button>
+</div>
+<label>Tinker with <select id="paint"><option>scurry</option><option>sniff</option><option>wiggle</option><option>shiver</option><option>flinch</option><option>blink</option><option>mist</option></select></label>
+<label>Brush radius <input id="radius" type="range" min="0.6" max="5" value="1.7" step=".1"></label>
+<p id="modeHelp">Click a weasel to read its biography.</p>
+<div class="actions"><button id="shuffle">Shuffle</button><button id="reset">Reset</button><button id="share">Copy share link</button><button id="export">Export PNG</button><button id="check">Known-answer check</button><button id="readLife">Read a biography</button></div>
+<p>Motion is baked vertex animation. Blink and mist change appearance. Placement, turning, squash and regrowth are matrices.</p>
+</aside>
+<aside id="bio" hidden aria-label="Selected weasel biography">
+<div class="panelHead"><span>ONE LIFE / <span id="identity"></span></span><button id="closeBio" aria-label="Close biography">×</button></div>
+<h2 id="name"></h2><p id="vitals"></p><p id="modifiers"></p>
+<div class="equation">M = T · R<sub>spin</sub> · R<sub>heading</sub> · S<sub>scar</sub> · S<sub>grow</sub> · Q<sub>crush</sub></div>
+<p class="matrixHelp">Read right to left: squash, grow, scar, face, spin, then slide into place.</p>
+<pre id="matrix"></pre><div class="det" id="det"></div><p id="inverse"></p>
+<details><summary>What changes the body?</summary><p>These matrices act on the baked pose. Scurry, sniff, wiggle, shiver and flinch are vertex animation, not matrices. Blink hides eye glints; mist and dust are particles. A scar scales height and darkens the coat. A crushed body has zero height. Regrowth starts a fresh scale; it cannot invert a singular crush.</p></details>
+<h3>A readable life</h3><ol id="story"></ol>
+</aside>
+<footer><button id="play" aria-label="Pause simulation">Ⅱ</button><div class="clock"><div><span>COLONY CLOCK</span><output id="time">0.0 s</output></div><input id="timeline" type="range" min="0" max="0" step=".1" value="0" aria-label="Jump to a recorded time"><small>Scrub to revisit a life. Editing the past starts a new branch.</small></div><button id="home">Frame colony ↗</button></footer>
+<div id="fallback" hidden><h2>The colony needs WebGL 2.</h2><p>Open this page in a browser with hardware acceleration enabled.</p></div>
+<script type="module" src="./app.js"></script>
+</body></html>
